@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-NEW-FIREBASE-PROJECT-ID.web.app/sitemap.xml
+Sitemap: https://pisbab-ab-software-solution.web.app/sitemap.xml
