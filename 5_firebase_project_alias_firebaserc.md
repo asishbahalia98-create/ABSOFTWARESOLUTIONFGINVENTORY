@@ -1,5 +1,5 @@
 {
   "projects": {
-    "default": "YOUR-NEW-FIREBASE-PROJECT-ID"
+    "default": "pisbab-ab-software-solution"
   }
 }
