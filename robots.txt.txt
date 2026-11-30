@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://YOUR-NEW-FIREBASE-PROJECT-ID.web.app/sitemap.xml
