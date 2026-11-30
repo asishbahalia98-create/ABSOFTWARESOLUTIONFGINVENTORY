@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pisbab-ab-software-solution.web.app/sitemap.xml
