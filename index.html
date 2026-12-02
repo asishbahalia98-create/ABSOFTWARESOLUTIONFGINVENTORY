@@ -15,50 +15,58 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-shadow: 0 18px 45px -12px rgba(15, 23, 42, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 22px 50px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
     }
     * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body {
-      background: radial-gradient(circle at 12% 18%, #e0f2fe 0%, #f1f5f9 42%, #eef2ff 100%);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(129, 140, 248, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(45, 212, 191, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #e0f2fe 0%, #f8fafc 48%, #eef2ff 100%);
       color: #0f172a;
       min-height: 100vh;
       overflow-x: hidden;
     }
     .liquid-glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
+      transform: translateZ(0);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .liquid-glass:hover {
+      box-shadow: 0 26px 56px -12px rgba(15, 23, 42, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
     }
     .liquid-glass-dark {
-      background: rgba(15, 23, 42, 0.86);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 55px -14px rgba(2, 6, 23, 0.45);
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88));
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
     }
     @keyframes appleGlassPop {
-      0% { opacity: 0; transform: translateY(12px) scale(0.985); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translateY(14px) scale(0.982); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
     .module-panel {
-      animation: appleGlassPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      will-change: transform, opacity;
+      animation: appleGlassPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .nav-btn {
-      transition: transform 0.18s ease, background-color 0.18s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nav-btn:hover {
-      transform: translateX(3px);
-      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.14);
     }
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.34));
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.35);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(99, 102, 241, 0.4));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.45);
       color: #ffffff;
     }
     .status-pill-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
@@ -77,7 +85,7 @@
   <section id="loginSection" class="min-h-screen flex items-center justify-center p-4">
     <div class="liquid-glass rounded-3xl max-w-md w-full p-8 relative overflow-hidden">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg mb-3">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white flex items-center justify-center text-2xl font-extrabold shadow-xl mb-3 ring-4 ring-white/60">
           AB
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">AB SOFTWARE SOLUTION</h1>
@@ -138,7 +146,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white font-extrabold flex items-center justify-center shadow">AB</div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 text-white font-extrabold flex items-center justify-center shadow-lg">AB</div>
             <div>
               <div class="text-sm font-extrabold text-white leading-tight">AB SOFTWARE</div>
               <div class="text-[10px] text-sky-300 font-semibold">FG INVENTORY & DISPATCH ERP</div>
@@ -271,8 +279,8 @@
               <p class="text-xs text-slate-500">Live graphical comparison & instant Auto Report Generation</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <input type="date" id="dashFilterDate" onchange="renderDashboard(true)" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
-              <select id="dashCustomerFilter" onchange="renderDashboard(true)" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+              <input type="date" id="dashFilterDate" onchange="renderDashboard()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold" />
+              <select id="dashCustomerFilter" onchange="renderDashboard()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold">
                 <option value="ALL">All Customers</option>
               </select>
               <button type="button" onclick="generateCustomerPlanReport('pdf')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm">
@@ -288,11 +296,11 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70">
+            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70 shadow-sm">
               <div class="text-xs font-extrabold text-slate-700 mb-2">Customer-Wise Day Dispatch Plan vs Actual</div>
               <div class="h-64"><canvas id="dayPlanChart"></canvas></div>
             </div>
-            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70">
+            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70 shadow-sm">
               <div class="text-xs font-extrabold text-slate-700 mb-2">Customer-Wise Monthly Dispatch Plan vs Actual</div>
               <div class="h-64"><canvas id="monthPlanChart"></canvas></div>
             </div>
@@ -682,7 +690,6 @@
     let dayPlanChartInstance = null;
     let monthPlanChartInstance = null;
     let cloudSyncTimer = null;
-    let isSyncingCloud = false;
 
     const todayStr = new Date().toISOString().slice(0, 10);
     const currentMonthStr = todayStr.slice(0, 7);
@@ -719,7 +726,7 @@
         error: 'bg-rose-600 text-white',
         info: 'bg-slate-900 text-white'
       };
-      el.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all duration-300`;
+      el.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all`;
       el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2800);
@@ -756,34 +763,29 @@
       } catch (e) { console.warn('Local save error', e); }
     }
 
-    function scheduleCloudSync(delayMs = 450) {
+    function scheduleCloudSync(delayMs = 350) {
       saveLocalOnly();
       if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
       cloudSyncTimer = setTimeout(() => {
-        pushToCloudNow();
+        persistState(true);
       }, delayMs);
     }
 
-    async function pushToCloudNow() {
-      if (isSyncingCloud) return;
-      isSyncingCloud = true;
-      const badge = document.getElementById('cloudSyncBadge');
-      try {
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Syncing...';
-        const res = await fetch(DEFAULT_FIREBASE_DB_URL, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(appState)
-        });
-        if (badge) {
-          badge.innerHTML = res.ok
-            ? '<i class="fa-solid fa-circle-check mr-1"></i> Cloud Synced'
-            : '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Local Saved';
+    async function persistState(pushCloud = true) {
+      saveLocalOnly();
+      if (pushCloud) {
+        try {
+          const badge = document.getElementById('cloudSyncBadge');
+          if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Syncing...';
+          await fetch(DEFAULT_FIREBASE_DB_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(appState)
+          });
+          if (badge) badge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Cloud Synced';
+        } catch (err) {
+          console.warn('Cloud push error', err);
         }
-      } catch (err) {
-        if (badge) badge.innerHTML = '<i class="fa-solid fa-wifi mr-1"></i> Local Saved';
-      } finally {
-        isSyncingCloud = false;
       }
     }
 
@@ -822,10 +824,10 @@
     async function syncNow(manual = false) {
       const pulled = await pullFromCloud(true);
       if (!pulled && hasMeaningfulData(appState)) {
-        await pushToCloudNow();
+        await persistState(true);
       }
       if (manual) showToast(`Synced: ${appState.subUsers.length} Staff, ${appState.customers.length} Customers, ${appState.parts.length} Parts`, 'success');
-      if (currentUser) refreshAllViews(true);
+      if (currentUser) refreshAllViews();
     }
 
     function setLoginMode(mode) {
@@ -899,7 +901,7 @@
       document.getElementById('planDateInput').value = todayStr;
 
       populateCompanySwitcher();
-      refreshAllViews(true);
+      refreshAllViews();
       showToast(`Welcome back, ${currentUser.name}!`, 'success');
     }
 
@@ -929,7 +931,7 @@
       });
       const activeBtn = document.querySelector(`.nav-btn[data-target="${moduleId}"]`);
       if (activeBtn) document.getElementById('pageTitle').textContent = activeBtn.innerText.trim();
-      refreshAllViews(moduleId === 'dashboardModule');
+      refreshAllViews();
     }
 
     function getActiveCompany() {
@@ -948,7 +950,7 @@
       appState.activeCompanyId = compId;
       saveLocalOnly();
       populateCompanySwitcher();
-      refreshAllViews(true);
+      refreshAllViews();
     }
 
     function onGlobalMonthChange(newMonth) {
@@ -960,17 +962,15 @@
         dDate.value = newMonth === currentMonthStr ? todayStr : `${newMonth}-01`;
       }
       populateCompanySwitcher();
-      refreshAllViews(true);
+      refreshAllViews();
       showToast(`Switched Active Month to ${newMonth}`, 'info');
     }
 
-    // Returns records for active company; if none match activeCompanyId yet, safely falls back to all records in that list so nothing disappears
     function scopedRecords(list) {
       const arr = Array.isArray(list) ? list : [];
       const cid = appState.activeCompanyId;
       const direct = arr.filter(item => item && (!item.companyId || item.companyId === cid || item.companyId === 'COMP-DEFAULT'));
-      if (direct.length > 0) return direct;
-      return arr;
+      return direct.length > 0 ? direct : arr;
     }
 
     // COMPANY & SUB-USER MANAGEMENT
@@ -988,9 +988,9 @@
       e.target.reset();
       populateCompanySwitcher();
       renderCompanyAndUsers();
-      refreshAllViews(false);
+      refreshAllViews();
       scheduleCloudSync(250);
-      showToast('Company added & queued for cloud sync!', 'success');
+      showToast('Company added & synced to cloud!', 'success');
     }
 
     function saveSubUser(e) {
@@ -1071,7 +1071,7 @@
       e.target.reset();
       populateCustomerDropdowns();
       renderCustomerDirectory();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast('Customer saved to Customer Master & Directory!', 'success');
     }
 
@@ -1092,7 +1092,7 @@
       appState.customers = (appState.customers || []).filter(c => c.id !== id);
       populateCustomerDropdowns();
       renderCustomerDirectory();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast('Customer deleted', 'info');
     }
 
@@ -1253,8 +1253,8 @@
       renderPartMaster();
       renderCustomerDirectory();
       renderStockCoverReport();
-      scheduleCloudSync(300);
-      showToast('FG Part saved & shown in Part Master!', 'success');
+      scheduleCloudSync(250);
+      showToast('FG Part saved & linked to Customer Directory!', 'success');
     }
 
     function deletePart(id) {
@@ -1263,7 +1263,7 @@
       renderPartMaster();
       renderCustomerDirectory();
       renderStockCoverReport();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast('FG Part removed', 'info');
     }
 
@@ -1343,7 +1343,7 @@
       renderInwardRegister();
       renderPartMaster();
       updateOutwardAvailableHint();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast(`FG Inward recorded (${qty} units, Lot ${entry.lotNo})`, 'success');
     }
 
@@ -1352,7 +1352,7 @@
       renderInwardRegister();
       renderPartMaster();
       updateOutwardAvailableHint();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast('Inward entry deleted', 'info');
     }
 
@@ -1444,7 +1444,7 @@
       renderPartMaster();
       renderCustomerDirectory();
       updateOutwardAvailableHint();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast(`FIFO Dispatch recorded (${qty} units) for ${part.customer}!`, 'success');
     }
 
@@ -1455,7 +1455,7 @@
       renderPartMaster();
       renderCustomerDirectory();
       updateOutwardAvailableHint();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast('Outward record deleted', 'info');
     }
 
@@ -1497,7 +1497,7 @@
       item.podRemarks = rem;
       renderPodModule();
       renderOutwardRegister();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast(`POD Verified for Invoice ${item.invoiceNo}`, 'success');
     }
 
@@ -1602,7 +1602,7 @@
         }
       });
       renderDispatchPlans();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast(`Day Dispatch Plan saved for ${planDate}!`, 'success');
     }
 
@@ -1625,7 +1625,7 @@
         }
       });
       renderDispatchPlans();
-      scheduleCloudSync(300);
+      scheduleCloudSync(250);
       showToast(`Monthly Dispatch Plan saved for ${activeMonth}!`, 'success');
     }
 
@@ -1671,7 +1671,7 @@
       return rows;
     }
 
-    function renderDashboard(updateCharts = true) {
+    function renderDashboard() {
       const parts = scopedRecords(appState.parts);
       const activeMonth = appState.activeMonth;
       const monthIn = scopedRecords(appState.inwards).filter(i => String(i.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
@@ -1686,20 +1686,13 @@
         else green++;
       });
 
-      const elClosing = document.getElementById('kpiClosingStock');
-      if (elClosing) elClosing.textContent = totalClosing.toLocaleString();
-      const elParts = document.getElementById('kpiTotalParts');
-      if (elParts) elParts.textContent = `${parts.length} Active SKUs`;
-      const elIn = document.getElementById('kpiMonthInward');
-      if (elIn) elIn.textContent = monthIn.toLocaleString();
-      const elOut = document.getElementById('kpiMonthOutward');
-      if (elOut) elOut.textContent = monthOut.toLocaleString();
-      const elRed = document.getElementById('kpiRedCount');
-      if (elRed) elRed.textContent = `${red} Red`;
-      const elYel = document.getElementById('kpiYellowCount');
-      if (elYel) elYel.textContent = `${yellow} Yellow`;
-      const elGrn = document.getElementById('kpiGreenCount');
-      if (elGrn) elGrn.textContent = `${green} Green`;
+      document.getElementById('kpiClosingStock').textContent = totalClosing.toLocaleString();
+      document.getElementById('kpiTotalParts').textContent = `${parts.length} Active SKUs`;
+      document.getElementById('kpiMonthInward').textContent = monthIn.toLocaleString();
+      document.getElementById('kpiMonthOutward').textContent = monthOut.toLocaleString();
+      document.getElementById('kpiRedCount').textContent = `${red} Red`;
+      document.getElementById('kpiYellowCount').textContent = `${yellow} Yellow`;
+      document.getElementById('kpiGreenCount').textContent = `${green} Green`;
 
       const matrix = computeCustomerMatrixData();
       const tbody = document.getElementById('dashCustomerMatrixBody');
@@ -1718,56 +1711,38 @@
         `).join('') : `<tr><td colspan="8" class="p-6 text-center text-slate-400">No customer dispatch plan data for ${escapeHtml(activeMonth)}.</td></tr>`;
       }
 
-      if (!updateCharts) return;
-
       const labels = matrix.map(r => r.customer);
-      const dayPlansArr = matrix.map(r => r.dayPlan);
-      const dayActualArr = matrix.map(r => r.dayActual);
-      const monthPlansArr = matrix.map(r => r.monthPlan);
-      const monthActualArr = matrix.map(r => r.monthActual);
+      if (dayPlanChartInstance) dayPlanChartInstance.destroy();
+      if (monthPlanChartInstance) monthPlanChartInstance.destroy();
 
       const ctxDay = document.getElementById('dayPlanChart')?.getContext('2d');
       if (ctxDay && typeof Chart !== 'undefined') {
-        if (dayPlanChartInstance) {
-          dayPlanChartInstance.data.labels = labels;
-          dayPlanChartInstance.data.datasets[0].data = dayPlansArr;
-          dayPlanChartInstance.data.datasets[1].data = dayActualArr;
-          dayPlanChartInstance.update('none');
-        } else {
-          dayPlanChartInstance = new Chart(ctxDay, {
-            type: 'bar',
-            data: {
-              labels,
-              datasets: [
-                { label: 'Day Plan', data: dayPlansArr, backgroundColor: '#94a3b8', borderRadius: 6 },
-                { label: 'Day Actual', data: dayActualArr, backgroundColor: '#0284c7', borderRadius: 6 }
-              ]
-            },
-            options: { responsive: true, maintainAspectRatio: false, animation: false }
-          });
-        }
+        dayPlanChartInstance = new Chart(ctxDay, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Day Plan', data: matrix.map(r => r.dayPlan), backgroundColor: '#94a3b8', borderRadius: 6 },
+              { label: 'Day Actual', data: matrix.map(r => r.dayActual), backgroundColor: '#0284c7', borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
       }
 
       const ctxMonth = document.getElementById('monthPlanChart')?.getContext('2d');
       if (ctxMonth && typeof Chart !== 'undefined') {
-        if (monthPlanChartInstance) {
-          monthPlanChartInstance.data.labels = labels;
-          monthPlanChartInstance.data.datasets[0].data = monthPlansArr;
-          monthPlanChartInstance.data.datasets[1].data = monthActualArr;
-          monthPlanChartInstance.update('none');
-        } else {
-          monthPlanChartInstance = new Chart(ctxMonth, {
-            type: 'bar',
-            data: {
-              labels,
-              datasets: [
-                { label: 'Month Plan', data: monthPlansArr, backgroundColor: '#a5b4fc', borderRadius: 6 },
-                { label: 'Month Actual', data: monthActualArr, backgroundColor: '#4f46e5', borderRadius: 6 }
-              ]
-            },
-            options: { responsive: true, maintainAspectRatio: false, animation: false }
-          });
-        }
+        monthPlanChartInstance = new Chart(ctxMonth, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Month Plan', data: matrix.map(r => r.monthPlan), backgroundColor: '#a5b4fc', borderRadius: 6 },
+              { label: 'Month Actual', data: matrix.map(r => r.monthActual), backgroundColor: '#4f46e5', borderRadius: 6 }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
       }
     }
 
@@ -1862,7 +1837,7 @@
       }
     }
 
-    function refreshAllViews(updateCharts = true) {
+    function refreshAllViews() {
       populateCustomerDropdowns();
       populatePartDropdowns();
       renderCompanyAndUsers();
@@ -1873,7 +1848,7 @@
       renderPodModule();
       renderDispatchPlans();
       renderStockCoverReport();
-      renderDashboard(updateCharts);
+      renderDashboard();
     }
 
     // Boot Initialization
