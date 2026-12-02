@@ -15,30 +15,39 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-shadow: 0 18px 45px -12px rgba(15, 23, 42, 0.14);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 22px 50px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
     }
     * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body {
-      background: radial-gradient(circle at 12% 18%, #e0f2fe 0%, #f1f5f9 42%, #eef2ff 100%);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(129, 140, 248, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(45, 212, 191, 0.18) 0%, transparent 50%),
+        linear-gradient(135deg, #e0f2fe 0%, #f8fafc 48%, #eef2ff 100%);
       color: #0f172a;
       min-height: 100vh;
       overflow-x: hidden;
     }
     .liquid-glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
+      transform: translateZ(0);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .liquid-glass:hover {
+      box-shadow: 0 26px 56px -12px rgba(15, 23, 42, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
     }
     .liquid-glass-dark {
-      background: rgba(15, 23, 42, 0.86);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 55px -14px rgba(2, 6, 23, 0.45);
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88));
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
     }
     @keyframes appleGlassPop {
       0% { opacity: 0; transform: translateY(14px) scale(0.982); filter: blur(6px); }
@@ -51,13 +60,13 @@
       transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .nav-btn:hover {
-      transform: translateX(3px);
-      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.14);
     }
     .nav-btn.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.34));
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.35);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(99, 102, 241, 0.4));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.45);
       color: #ffffff;
     }
     .status-pill-red { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
@@ -76,7 +85,7 @@
   <section id="loginSection" class="min-h-screen flex items-center justify-center p-4">
     <div class="liquid-glass rounded-3xl max-w-md w-full p-8 relative overflow-hidden">
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-lg mb-3">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white flex items-center justify-center text-2xl font-extrabold shadow-xl mb-3 ring-4 ring-white/60">
           AB
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">AB SOFTWARE SOLUTION</h1>
@@ -137,7 +146,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-white font-extrabold flex items-center justify-center shadow">AB</div>
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 text-white font-extrabold flex items-center justify-center shadow-lg">AB</div>
             <div>
               <div class="text-sm font-extrabold text-white leading-tight">AB SOFTWARE</div>
               <div class="text-[10px] text-sky-300 font-semibold">FG INVENTORY & DISPATCH ERP</div>
@@ -236,7 +245,6 @@
 
       <!-- 1. EXECUTIVE DASHBOARD MODULE -->
       <section id="dashboardModule" class="module-panel space-y-6">
-        <!-- KPI Summary Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div class="liquid-glass rounded-2xl p-4 border-l-4 border-sky-500">
             <div class="text-xs font-bold text-slate-500">Total Closing FG Stock</div>
@@ -264,7 +272,6 @@
           </div>
         </div>
 
-        <!-- Customer-Wise Day & Monthly Plan vs Actual + Auto Report Generation -->
         <div class="liquid-glass rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
             <div>
@@ -289,11 +296,11 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70">
+            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70 shadow-sm">
               <div class="text-xs font-extrabold text-slate-700 mb-2">Customer-Wise Day Dispatch Plan vs Actual</div>
               <div class="h-64"><canvas id="dayPlanChart"></canvas></div>
             </div>
-            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70">
+            <div class="bg-white/80 rounded-2xl p-4 border border-slate-200/70 shadow-sm">
               <div class="text-xs font-extrabold text-slate-700 mb-2">Customer-Wise Monthly Dispatch Plan vs Actual</div>
               <div class="h-64"><canvas id="monthPlanChart"></canvas></div>
             </div>
@@ -567,7 +574,6 @@
 
       <!-- 8. DAY & MONTHLY DISPATCH PLAN MODULE -->
       <section id="dispatchPlanModule" class="module-panel hidden space-y-6">
-        <!-- Day-Wise Dispatch Plan -->
         <div class="liquid-glass rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -599,7 +605,6 @@
           </div>
         </div>
 
-        <!-- Monthly Dispatch Plan -->
         <div class="liquid-glass rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -684,6 +689,7 @@
     let currentUser = null;
     let dayPlanChartInstance = null;
     let monthPlanChartInstance = null;
+    let cloudSyncTimer = null;
 
     const todayStr = new Date().toISOString().slice(0, 10);
     const currentMonthStr = todayStr.slice(0, 7);
@@ -703,8 +709,17 @@
       monthlyDispatchPlans: []
     };
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const el = document.createElement('div');
       const colors = {
         success: 'bg-emerald-600 text-white',
@@ -712,9 +727,9 @@
         info: 'bg-slate-900 text-white'
       };
       el.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 transition-all`;
-      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${msg}</span>`;
+      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
       container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2800);
     }
 
     function loadLocalState() {
@@ -730,6 +745,13 @@
         appState.companies = [{ id: 'COMP-DEFAULT', name: 'AB SOFTWARE SOLUTION - PLANT 1', code: 'AB-FG-01', gst: '', location: 'Chakan, Pune' }];
       }
       if (!appState.activeCompanyId) appState.activeCompanyId = appState.companies[0].id;
+      if (!Array.isArray(appState.customers)) appState.customers = [];
+      if (!Array.isArray(appState.parts)) appState.parts = [];
+      if (!Array.isArray(appState.inwards)) appState.inwards = [];
+      if (!Array.isArray(appState.outwards)) appState.outwards = [];
+      if (!Array.isArray(appState.dispatchPlans)) appState.dispatchPlans = [];
+      if (!Array.isArray(appState.monthlyDispatchPlans)) appState.monthlyDispatchPlans = [];
+      if (!Array.isArray(appState.subUsers)) appState.subUsers = [];
     }
 
     function hasMeaningfulData(stateObj) {
@@ -742,11 +764,33 @@
              (stateObj.companies?.length || 0) > 1;
     }
 
-    async function persistState(pushCloud = true) {
+    function saveLocalOnly() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) { console.warn('Local save error', e); }
+    }
 
+    function mergeByIdKeepLocal(localArr, cloudArr) {
+      const lArr = Array.isArray(localArr) ? localArr : [];
+      const cArr = Array.isArray(cloudArr) ? cloudArr : [];
+      if (lArr.length === 0) return cArr;
+      if (cArr.length === 0) return lArr;
+      const map = new Map();
+      cArr.forEach(item => { if (item && item.id) map.set(item.id, item); });
+      lArr.forEach(item => { if (item && item.id) map.set(item.id, item); });
+      return Array.from(map.values());
+    }
+
+    function scheduleCloudSync(delayMs = 350) {
+      saveLocalOnly();
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => {
+        persistState(true);
+      }, delayMs);
+    }
+
+    async function persistState(pushCloud = true) {
+      saveLocalOnly();
       if (pushCloud) {
         try {
           const badge = document.getElementById('cloudSyncBadge');
@@ -770,23 +814,22 @@
         const cloudData = await res.json();
         if (cloudData && typeof cloudData === 'object') {
           const prevMonth = appState.activeMonth || currentMonthStr;
+          const prevCompany = appState.activeCompanyId;
           appState = {
             ...appState,
             ...cloudData,
             activeMonth: prevMonth,
-            companies: Array.isArray(cloudData.companies) && cloudData.companies.length ? cloudData.companies : appState.companies,
-            subUsers: Array.isArray(cloudData.subUsers) ? cloudData.subUsers : [],
-            customers: Array.isArray(cloudData.customers) ? cloudData.customers : [],
-            parts: Array.isArray(cloudData.parts) ? cloudData.parts : [],
-            inwards: Array.isArray(cloudData.inwards) ? cloudData.inwards : [],
-            outwards: Array.isArray(cloudData.outwards) ? cloudData.outwards : [],
-            dispatchPlans: Array.isArray(cloudData.dispatchPlans) ? cloudData.dispatchPlans : [],
-            monthlyDispatchPlans: Array.isArray(cloudData.monthlyDispatchPlans) ? cloudData.monthlyDispatchPlans : []
+            activeCompanyId: prevCompany || cloudData.activeCompanyId || 'COMP-DEFAULT',
+            companies: Array.isArray(cloudData.companies) && cloudData.companies.length ? mergeByIdKeepLocal(appState.companies, cloudData.companies) : appState.companies,
+            subUsers: mergeByIdKeepLocal(appState.subUsers, cloudData.subUsers),
+            customers: mergeByIdKeepLocal(appState.customers, cloudData.customers),
+            parts: mergeByIdKeepLocal(appState.parts, cloudData.parts),
+            inwards: mergeByIdKeepLocal(appState.inwards, cloudData.inwards),
+            outwards: mergeByIdKeepLocal(appState.outwards, cloudData.outwards),
+            dispatchPlans: mergeByIdKeepLocal(appState.dispatchPlans, cloudData.dispatchPlans),
+            monthlyDispatchPlans: mergeByIdKeepLocal(appState.monthlyDispatchPlans, cloudData.monthlyDispatchPlans)
           };
-          if (!appState.activeCompanyId && appState.companies.length) {
-            appState.activeCompanyId = appState.companies[0].id;
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          saveLocalOnly();
           if (!silent) showToast(`Cloud synced (${appState.subUsers.length} Users, ${appState.parts.length} Parts)`, 'success');
           return true;
         }
@@ -799,6 +842,8 @@
     async function syncNow(manual = false) {
       const pulled = await pullFromCloud(true);
       if (!pulled && hasMeaningfulData(appState)) {
+        await persistState(true);
+      } else if (hasMeaningfulData(appState)) {
         await persistState(true);
       }
       if (manual) showToast(`Synced: ${appState.subUsers.length} Staff, ${appState.customers.length} Customers, ${appState.parts.length} Parts`, 'success');
@@ -851,7 +896,7 @@
       }
 
       const matchedSub = (appState.subUsers || []).find(
-        su => su.username.trim().toLowerCase() === u.toLowerCase() && su.password.trim() === p
+        su => String(su.username || '').trim().toLowerCase() === u.toLowerCase() && String(su.password || '').trim() === p
       );
       if (matchedSub) {
         currentUser = { username: matchedSub.username, name: matchedSub.fullName, role: matchedSub.role, companyId: matchedSub.companyId };
@@ -898,7 +943,7 @@
       if (target) {
         target.classList.remove('hidden');
         target.style.animation = 'none';
-        target.offsetHeight;
+        void target.offsetHeight;
         target.style.animation = '';
       }
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -915,13 +960,15 @@
 
     function populateCompanySwitcher() {
       const sel = document.getElementById('companySwitcher');
-      sel.innerHTML = appState.companies.map(c => `<option value="${c.id}" ${c.id === appState.activeCompanyId ? 'selected' : ''}>${c.name}</option>`).join('');
+      if (!sel) return;
+      sel.innerHTML = appState.companies.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === appState.activeCompanyId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
       const active = getActiveCompany();
       document.getElementById('activeCompanyBanner').textContent = `${active.name} (${active.code}) • Active Month: ${appState.activeMonth}`;
     }
 
     function switchActiveCompany(compId) {
       appState.activeCompanyId = compId;
+      saveLocalOnly();
       populateCompanySwitcher();
       refreshAllViews();
     }
@@ -929,6 +976,7 @@
     function onGlobalMonthChange(newMonth) {
       if (!newMonth) return;
       appState.activeMonth = newMonth;
+      saveLocalOnly();
       const dDate = document.getElementById('dashFilterDate');
       if (dDate && !dDate.value.startsWith(newMonth)) {
         dDate.value = newMonth === currentMonthStr ? todayStr : `${newMonth}-01`;
@@ -939,12 +987,14 @@
     }
 
     function scopedRecords(list) {
+      const arr = Array.isArray(list) ? list : [];
       const cid = appState.activeCompanyId;
-      return (list || []).filter(item => !item.companyId || item.companyId === cid || item.companyId === 'COMP-DEFAULT');
+      const direct = arr.filter(item => item && (!item.companyId || item.companyId === cid || item.companyId === 'COMP-DEFAULT'));
+      return direct.length > 0 ? direct : arr;
     }
 
     // COMPANY & SUB-USER MANAGEMENT
-    async function saveCompany(e) {
+    function saveCompany(e) {
       e.preventDefault();
       const comp = {
         id: 'COMP-' + Date.now(),
@@ -958,11 +1008,12 @@
       e.target.reset();
       populateCompanySwitcher();
       renderCompanyAndUsers();
-      await persistState(true);
+      refreshAllViews();
+      scheduleCloudSync(250);
       showToast('Company added & synced to cloud!', 'success');
     }
 
-    async function saveSubUser(e) {
+    function saveSubUser(e) {
       e.preventDefault();
       const su = {
         id: 'USR-' + Date.now(),
@@ -975,75 +1026,92 @@
       appState.subUsers.push(su);
       e.target.reset();
       renderCompanyAndUsers();
-      await persistState(true);
+      scheduleCloudSync(250);
       showToast('Sub-User created & synced for mobile/PC login!', 'success');
     }
 
-    async function deleteSubUser(id) {
+    function deleteSubUser(id) {
       appState.subUsers = appState.subUsers.filter(u => u.id !== id);
       renderCompanyAndUsers();
-      await persistState(true);
+      scheduleCloudSync(250);
       showToast('Sub-User removed', 'info');
     }
 
     function renderCompanyAndUsers() {
       const cList = document.getElementById('companyListContainer');
-      cList.innerHTML = appState.companies.map(c => `
-        <div class="flex items-center justify-between bg-white/85 px-3 py-2 rounded-xl border border-slate-200 text-xs">
-          <div>
-            <div class="font-bold text-slate-900">${c.name} <span class="text-indigo-600">(${c.code})</span></div>
-            <div class="text-[11px] text-slate-500">${c.location || 'India'} ${c.gst ? '• GST: ' + c.gst : ''}</div>
+      if (cList) {
+        cList.innerHTML = appState.companies.map(c => `
+          <div class="flex items-center justify-between bg-white/85 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+            <div>
+              <div class="font-bold text-slate-900">${escapeHtml(c.name)} <span class="text-indigo-600">(${escapeHtml(c.code)})</span></div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(c.location || 'India')} ${c.gst ? '• GST: ' + escapeHtml(c.gst) : ''}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px]">Active</span>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px]">Active</span>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       const uList = document.getElementById('subUserListContainer');
-      uList.innerHTML = (appState.subUsers || []).length ? appState.subUsers.map(u => `
-        <div class="flex items-center justify-between bg-white/85 px-3 py-2 rounded-xl border border-slate-200 text-xs">
-          <div>
-            <div class="font-bold text-slate-900">${u.fullName} <span class="text-sky-600">(@${u.username})</span></div>
-            <div class="text-[11px] text-slate-500">Role: ${u.role} • Password: ${u.password}</div>
+      if (uList) {
+        uList.innerHTML = (appState.subUsers || []).length ? appState.subUsers.map(u => `
+          <div class="flex items-center justify-between bg-white/85 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+            <div>
+              <div class="font-bold text-slate-900">${escapeHtml(u.fullName)} <span class="text-sky-600">(@${escapeHtml(u.username)})</span></div>
+              <div class="text-[11px] text-slate-500">Role: ${escapeHtml(u.role)} • Password: ${escapeHtml(u.password)}</div>
+            </div>
+            <button type="button" onclick="deleteSubUser('${escapeHtml(u.id)}')" class="text-rose-600 hover:text-rose-800 p-1"><i class="fa-solid fa-trash"></i></button>
           </div>
-          <button type="button" onclick="deleteSubUser('${u.id}')" class="text-rose-600 hover:text-rose-800 p-1"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      `).join('') : '<div class="text-xs text-slate-400 italic">No sub-users created yet.</div>';
+        `).join('') : '<div class="text-xs text-slate-400 italic">No sub-users created yet.</div>';
+      }
     }
 
     // CUSTOMER MASTER & DIRECTORY
-    async function saveCustomer(e) {
+    function saveCustomer(e) {
       e.preventDefault();
-      const editId = document.getElementById('editCustomerId').value;
+      const editId = document.getElementById('editCustomerId').value.trim();
+      const custName = document.getElementById('custName').value.trim();
+      const custCode = document.getElementById('custCode').value.trim().toUpperCase();
+      if (!custName || !custCode) return showToast('Please enter Customer Code and Name', 'error');
+
       const payload = {
-        id: editId || ('CUST-' + Date.now()),
-        companyId: appState.activeCompanyId,
-        code: document.getElementById('custCode').value.trim().toUpperCase(),
-        name: document.getElementById('custName').value.trim(),
+        id: editId || ('CUST-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+        companyId: appState.activeCompanyId || 'COMP-DEFAULT',
+        code: custCode,
+        name: custName,
         contact: document.getElementById('custContact').value.trim(),
         email: document.getElementById('custEmail').value.trim(),
         city: document.getElementById('custCity').value.trim(),
         gst: document.getElementById('custGst').value.trim()
       };
+
+      if (!Array.isArray(appState.customers)) appState.customers = [];
       if (editId) {
         const idx = appState.customers.findIndex(c => c.id === editId);
         if (idx >= 0) appState.customers[idx] = payload;
+        else appState.customers.unshift(payload);
       } else {
-        appState.customers.push(payload);
+        appState.customers.unshift(payload);
       }
+
       document.getElementById('editCustomerId').value = '';
+      const dirSearch = document.getElementById('customerDirSearch');
+      if (dirSearch) dirSearch.value = '';
       e.target.reset();
-      renderCustomerDirectory();
+
+      saveLocalOnly();
       populateCustomerDropdowns();
-      await persistState(true);
-      showToast('Customer saved to Customer Master & Directory!', 'success');
+      renderCustomerDirectory();
+      renderDashboard();
+      scheduleCloudSync(250);
+      showToast(`Customer "${custName}" saved & shown in Customer Directory!`, 'success');
     }
 
     function editCustomer(id) {
-      const c = appState.customers.find(x => x.id === id);
+      const c = (appState.customers || []).find(x => x.id === id);
       if (!c) return;
       document.getElementById('editCustomerId').value = c.id;
-      document.getElementById('custCode').value = c.code;
-      document.getElementById('custName').value = c.name;
+      document.getElementById('custCode').value = c.code || '';
+      document.getElementById('custName').value = c.name || '';
       document.getElementById('custContact').value = c.contact || '';
       document.getElementById('custEmail').value = c.email || '';
       document.getElementById('custCity').value = c.city || '';
@@ -1051,22 +1119,31 @@
       showToast(`Editing ${c.name}`, 'info');
     }
 
-    async function deleteCustomer(id) {
-      appState.customers = appState.customers.filter(c => c.id !== id);
-      renderCustomerDirectory();
+    function deleteCustomer(id) {
+      appState.customers = (appState.customers || []).filter(c => c.id !== id);
+      saveLocalOnly();
       populateCustomerDropdowns();
-      await persistState(true);
+      renderCustomerDirectory();
+      renderDashboard();
+      scheduleCloudSync(250);
       showToast('Customer deleted', 'info');
     }
 
     function getUnifiedCustomers() {
       const map = new Map();
-      scopedRecords(appState.customers).forEach(c => {
-        const key = (c.name || '').trim().toLowerCase();
-        if (key) map.set(key, { ...c, isMaster: true });
+      const allCustomers = Array.isArray(appState.customers) ? appState.customers : [];
+      const allParts = Array.isArray(appState.parts) ? appState.parts : [];
+
+      allCustomers.forEach((c, idx) => {
+        if (!c) return;
+        const name = String(c.name || '').trim();
+        const key = name.toLowerCase() || ('__id_' + (c.id || idx));
+        map.set(key, { ...c, id: c.id || ('CUST-' + idx), name: name || c.code || 'Unnamed Customer', isMaster: true });
       });
-      scopedRecords(appState.parts).forEach((p, i) => {
-        const cname = (p.customer || '').trim();
+
+      allParts.forEach((p, i) => {
+        if (!p) return;
+        const cname = String(p.customer || '').trim();
         const key = cname.toLowerCase();
         if (key && !map.has(key)) {
           map.set(key, {
@@ -1086,13 +1163,13 @@
     function populateCustomerDropdowns() {
       const customers = getUnifiedCustomers();
       const dl = document.getElementById('customerOptionsList');
-      if (dl) dl.innerHTML = customers.map(c => `<option value="${c.name}">`).join('');
+      if (dl) dl.innerHTML = customers.map(c => `<option value="${escapeHtml(c.name)}"></option>`).join('');
 
       const dashFilter = document.getElementById('dashCustomerFilter');
       if (dashFilter) {
         const prev = dashFilter.value;
         dashFilter.innerHTML = `<option value="ALL">All Customers (${customers.length})</option>` +
-          customers.map(c => `<option value="${c.name}" ${prev === c.name ? 'selected' : ''}>${c.name}</option>`).join('');
+          customers.map(c => `<option value="${escapeHtml(c.name)}" ${prev === c.name ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
       }
     }
 
@@ -1100,14 +1177,14 @@
       const tbody = document.getElementById('customerDirectoryBody');
       if (!tbody) return;
       const q = (document.getElementById('customerDirSearch')?.value || '').trim().toLowerCase();
-      const parts = scopedRecords(appState.parts);
-      const monthOutwards = scopedRecords(appState.outwards).filter(o => (o.date || '').startsWith(appState.activeMonth));
+      const parts = Array.isArray(appState.parts) ? appState.parts : [];
+      const monthOutwards = (Array.isArray(appState.outwards) ? appState.outwards : []).filter(o => String(o.date || '').startsWith(appState.activeMonth));
 
       const unified = getUnifiedCustomers().filter(c =>
         !q ||
-        (c.code || '').toLowerCase().includes(q) ||
-        (c.name || '').toLowerCase().includes(q) ||
-        (c.city || '').toLowerCase().includes(q)
+        String(c.code || '').toLowerCase().includes(q) ||
+        String(c.name || '').toLowerCase().includes(q) ||
+        String(c.city || '').toLowerCase().includes(q)
       );
 
       if (!unified.length) {
@@ -1116,24 +1193,25 @@
       }
 
       tbody.innerHTML = unified.map(c => {
-        const linkedParts = parts.filter(p => (p.customer || '').trim().toLowerCase() === (c.name || '').trim().toLowerCase());
+        const cKey = String(c.name || '').trim().toLowerCase();
+        const linkedParts = parts.filter(p => String(p.customer || '').trim().toLowerCase() === cKey);
         const partIds = new Set(linkedParts.map(p => p.id));
         const dispatchedQty = monthOutwards
-          .filter(o => partIds.has(o.partId) || (o.customer || '').trim().toLowerCase() === (c.name || '').trim().toLowerCase())
+          .filter(o => partIds.has(o.partId) || String(o.customer || '').trim().toLowerCase() === cKey)
           .reduce((sum, o) => sum + Number(o.qty || 0), 0);
 
         return `
           <tr class="hover:bg-slate-50">
-            <td class="p-3 font-bold text-indigo-700">${c.code || '-'}</td>
-            <td class="p-3 font-bold text-slate-900">${c.name}</td>
-            <td class="p-3 text-slate-600">${c.city || '-'}</td>
-            <td class="p-3 text-slate-600">${c.contact || ''} ${c.email ? `<span class="text-[11px] text-sky-600 block">${c.email}</span>` : ''}</td>
+            <td class="p-3 font-bold text-indigo-700">${escapeHtml(c.code || '-')}</td>
+            <td class="p-3 font-bold text-slate-900">${escapeHtml(c.name)}</td>
+            <td class="p-3 text-slate-600">${escapeHtml(c.city || '-')}</td>
+            <td class="p-3 text-slate-600">${escapeHtml(c.contact || '')} ${c.email ? `<span class="text-[11px] text-sky-600 block">${escapeHtml(c.email)}</span>` : ''}</td>
             <td class="p-3 text-center"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">${linkedParts.length} SKUs</span></td>
             <td class="p-3 text-right font-extrabold text-slate-900">${dispatchedQty.toLocaleString()}</td>
             <td class="p-3 text-center">
               ${c.isMaster ? `
-                <button type="button" onclick="editCustomer('${c.id}')" class="text-sky-600 hover:text-sky-800 mr-2" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                <button type="button" onclick="deleteCustomer('${c.id}')" class="text-rose-600 hover:text-rose-800" title="Delete"><i class="fa-solid fa-trash"></i></button>
+                <button type="button" onclick="editCustomer('${escapeHtml(c.id)}')" class="text-sky-600 hover:text-sky-800 mr-2" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                <button type="button" onclick="deleteCustomer('${escapeHtml(c.id)}')" class="text-rose-600 hover:text-rose-800" title="Delete"><i class="fa-solid fa-trash"></i></button>
               ` : '<span class="text-[11px] text-slate-400">Auto-Linked</span>'}
             </td>
           </tr>
@@ -1166,9 +1244,9 @@
       return { opening, totalIn, totalOut, closing, coverDays, zone, pillClass };
     }
 
-    async function savePartMaster(e) {
+    function savePartMaster(e) {
       e.preventDefault();
-      const editId = document.getElementById('editPartId').value;
+      const editId = document.getElementById('editPartId').value.trim();
       const customerName = document.getElementById('partCustomer').value.trim();
       const payload = {
         id: editId || ('PART-' + Date.now()),
@@ -1183,15 +1261,17 @@
         maxDays: Number(document.getElementById('partMaxDays').value || 15)
       };
 
+      if (!Array.isArray(appState.parts)) appState.parts = [];
       if (editId) {
         const idx = appState.parts.findIndex(p => p.id === editId);
         if (idx >= 0) appState.parts[idx] = payload;
+        else appState.parts.push(payload);
       } else {
         appState.parts.push(payload);
       }
 
-      // Auto-register customer in Customer Master if missing
-      const existsCust = appState.customers.some(c => (c.name || '').trim().toLowerCase() === customerName.toLowerCase());
+      if (!Array.isArray(appState.customers)) appState.customers = [];
+      const existsCust = appState.customers.some(c => String(c.name || '').trim().toLowerCase() === customerName.toLowerCase());
       if (customerName && !existsCust) {
         appState.customers.push({
           id: 'CUST-' + Date.now(),
@@ -1207,23 +1287,34 @@
 
       document.getElementById('editPartId').value = '';
       e.target.reset();
-      refreshAllViews();
-      await persistState(true);
+      populateCustomerDropdowns();
+      populatePartDropdowns();
+      renderPartMaster();
+      renderCustomerDirectory();
+      renderStockCoverReport();
+      scheduleCloudSync(250);
       showToast('FG Part saved & linked to Customer Directory!', 'success');
     }
 
-    async function deletePart(id) {
-      appState.parts = appState.parts.filter(p => p.id !== id);
-      refreshAllViews();
-      await persistState(true);
+    function deletePart(id) {
+      appState.parts = (appState.parts || []).filter(p => p.id !== id);
+      populatePartDropdowns();
+      renderPartMaster();
+      renderCustomerDirectory();
+      renderStockCoverReport();
+      scheduleCloudSync(250);
       showToast('FG Part removed', 'info');
     }
 
     function renderPartMaster() {
       const tbody = document.getElementById('partMasterTableBody');
+      if (!tbody) return;
       const q = (document.getElementById('partSearchInput')?.value || '').trim().toLowerCase();
       const parts = scopedRecords(appState.parts).filter(p =>
-        !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || (p.customer || '').toLowerCase().includes(q)
+        !q ||
+        String(p.code || '').toLowerCase().includes(q) ||
+        String(p.name || '').toLowerCase().includes(q) ||
+        String(p.customer || '').toLowerCase().includes(q)
       );
 
       if (!parts.length) {
@@ -1235,9 +1326,9 @@
         const m = computePartStockMetrics(p);
         return `
           <tr class="hover:bg-slate-50">
-            <td class="p-3 font-bold text-indigo-700">${p.code}</td>
-            <td class="p-3 font-semibold text-slate-900">${p.name}</td>
-            <td class="p-3 text-slate-700 font-semibold">${p.customer}</td>
+            <td class="p-3 font-bold text-indigo-700">${escapeHtml(p.code)}</td>
+            <td class="p-3 font-semibold text-slate-900">${escapeHtml(p.name)}</td>
+            <td class="p-3 text-slate-700 font-semibold">${escapeHtml(p.customer)}</td>
             <td class="p-3 text-right">${m.opening}</td>
             <td class="p-3 text-right text-emerald-700 font-bold">+${m.totalIn}</td>
             <td class="p-3 text-right text-rose-700 font-bold">-${m.totalOut}</td>
@@ -1245,7 +1336,7 @@
             <td class="p-3 text-center font-bold">${m.coverDays} d</td>
             <td class="p-3 text-center"><span class="${m.pillClass} px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">${m.zone}</span></td>
             <td class="p-3 text-center">
-              <button type="button" onclick="deletePart('${p.id}')" class="text-rose-600 hover:text-rose-800"><i class="fa-solid fa-trash"></i></button>
+              <button type="button" onclick="deletePart('${escapeHtml(p.id)}')" class="text-rose-600 hover:text-rose-800"><i class="fa-solid fa-trash"></i></button>
             </td>
           </tr>
         `;
@@ -1255,7 +1346,7 @@
     function populatePartDropdowns() {
       const parts = scopedRecords(appState.parts);
       const opts = parts.length
-        ? parts.map(p => `<option value="${p.id}">${p.code} — ${p.name} (${p.customer})</option>`).join('')
+        ? parts.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.code)} — ${escapeHtml(p.name)} (${escapeHtml(p.customer)})</option>`).join('')
         : '<option value="">No Parts Available</option>';
       const inSel = document.getElementById('inwardPartSelect');
       const outSel = document.getElementById('outwardPartSelect');
@@ -1265,10 +1356,10 @@
     }
 
     // PRODUCTION INWARD
-    async function saveInwardEntry(e) {
+    function saveInwardEntry(e) {
       e.preventDefault();
       const partId = document.getElementById('inwardPartSelect').value;
-      const part = appState.parts.find(p => p.id === partId);
+      const part = (appState.parts || []).find(p => p.id === partId);
       if (!part) return showToast('Please select a valid FG Part', 'error');
 
       const qty = Number(document.getElementById('inwardQty').value || 0);
@@ -1284,41 +1375,48 @@
         qty,
         remainingQty: qty
       };
+      if (!Array.isArray(appState.inwards)) appState.inwards = [];
       appState.inwards.push(entry);
       document.getElementById('inwardLotNo').value = '';
       document.getElementById('inwardQty').value = '';
-      refreshAllViews();
-      await persistState(true);
+      renderInwardRegister();
+      renderPartMaster();
+      updateOutwardAvailableHint();
+      scheduleCloudSync(250);
       showToast(`FG Inward recorded (${qty} units, Lot ${entry.lotNo})`, 'success');
     }
 
-    async function deleteInward(id) {
-      appState.inwards = appState.inwards.filter(i => i.id !== id);
-      refreshAllViews();
-      await persistState(true);
+    function deleteInward(id) {
+      appState.inwards = (appState.inwards || []).filter(i => i.id !== id);
+      renderInwardRegister();
+      renderPartMaster();
+      updateOutwardAvailableHint();
+      scheduleCloudSync(250);
       showToast('Inward entry deleted', 'info');
     }
 
     function renderInwardRegister() {
       const tbody = document.getElementById('inwardTableBody');
+      if (!tbody) return;
       const activeMonth = appState.activeMonth;
-      document.getElementById('inwardMonthBadge').textContent = `Month: ${activeMonth}`;
-      const rows = scopedRecords(appState.inwards).filter(i => (i.date || '').startsWith(activeMonth));
+      const badge = document.getElementById('inwardMonthBadge');
+      if (badge) badge.textContent = `Month: ${activeMonth}`;
+      const rows = scopedRecords(appState.inwards).filter(i => String(i.date || '').startsWith(activeMonth));
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No Production Inward entries for ${activeMonth}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No Production Inward entries for ${escapeHtml(activeMonth)}.</td></tr>`;
         return;
       }
       tbody.innerHTML = rows.map(r => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3">${r.date}</td>
-          <td class="p-3 font-bold text-cyan-700">${r.lotNo}</td>
-          <td class="p-3 font-bold">${r.partCode}</td>
-          <td class="p-3">${r.partName}</td>
-          <td class="p-3">${r.customer}</td>
+          <td class="p-3">${escapeHtml(r.date)}</td>
+          <td class="p-3 font-bold text-cyan-700">${escapeHtml(r.lotNo)}</td>
+          <td class="p-3 font-bold">${escapeHtml(r.partCode)}</td>
+          <td class="p-3">${escapeHtml(r.partName)}</td>
+          <td class="p-3">${escapeHtml(r.customer)}</td>
           <td class="p-3 text-right font-extrabold text-emerald-700">${r.qty}</td>
           <td class="p-3 text-right font-bold">${r.remainingQty ?? r.qty}</td>
-          <td class="p-3 text-center"><button type="button" onclick="deleteInward('${r.id}')" class="text-rose-600"><i class="fa-solid fa-trash"></i></button></td>
+          <td class="p-3 text-center"><button type="button" onclick="deleteInward('${escapeHtml(r.id)}')" class="text-rose-600"><i class="fa-solid fa-trash"></i></button></td>
         </tr>
       `).join('');
     }
@@ -1327,16 +1425,16 @@
     function updateOutwardAvailableHint() {
       const partId = document.getElementById('outwardPartSelect')?.value;
       const hint = document.getElementById('outwardStockHint');
-      const part = appState.parts.find(p => p.id === partId);
+      const part = (appState.parts || []).find(p => p.id === partId);
       if (!part || !hint) return;
       const m = computePartStockMetrics(part);
-      hint.innerHTML = `<i class="fa-solid fa-layer-group mr-1"></i> ${part.code} (${part.customer}) — Available Closing Stock: <strong>${m.closing} units</strong> | Cover: <strong>${m.coverDays} days (${m.zone})</strong>`;
+      hint.innerHTML = `<i class="fa-solid fa-layer-group mr-1"></i> ${escapeHtml(part.code)} (${escapeHtml(part.customer)}) — Available Closing Stock: <strong>${m.closing} units</strong> | Cover: <strong>${m.coverDays} days (${m.zone})</strong>`;
     }
 
-    async function saveOutwardEntry(e) {
+    function saveOutwardEntry(e) {
       e.preventDefault();
       const partId = document.getElementById('outwardPartSelect').value;
-      const part = appState.parts.find(p => p.id === partId);
+      const part = (appState.parts || []).find(p => p.id === partId);
       if (!part) return showToast('Select a valid FG Part', 'error');
 
       const qty = Number(document.getElementById('outwardQty').value || 0);
@@ -1345,12 +1443,11 @@
         return showToast(`Insufficient FG stock! Available: ${metrics.closing}`, 'error');
       }
 
-      // FIFO Lot Deduction
       let toDeduct = qty;
       const lotsUsed = [];
       const partLots = scopedRecords(appState.inwards)
         .filter(i => i.partId === part.id && Number(i.remainingQty ?? i.qty) > 0)
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
       for (const lot of partLots) {
         if (toDeduct <= 0) break;
@@ -1377,81 +1474,95 @@
         podStatus: 'PENDING',
         podRemarks: ''
       };
+      if (!Array.isArray(appState.outwards)) appState.outwards = [];
       appState.outwards.push(entry);
       document.getElementById('outwardInvoiceNo').value = '';
       document.getElementById('outwardQty').value = '';
-      refreshAllViews();
-      await persistState(true);
+      renderOutwardRegister();
+      renderPodModule();
+      renderPartMaster();
+      renderCustomerDirectory();
+      updateOutwardAvailableHint();
+      scheduleCloudSync(250);
       showToast(`FIFO Dispatch recorded (${qty} units) for ${part.customer}!`, 'success');
     }
 
-    async function deleteOutward(id) {
-      appState.outwards = appState.outwards.filter(o => o.id !== id);
-      refreshAllViews();
-      await persistState(true);
+    function deleteOutward(id) {
+      appState.outwards = (appState.outwards || []).filter(o => o.id !== id);
+      renderOutwardRegister();
+      renderPodModule();
+      renderPartMaster();
+      renderCustomerDirectory();
+      updateOutwardAvailableHint();
+      scheduleCloudSync(250);
       showToast('Outward record deleted', 'info');
     }
 
     function renderOutwardRegister() {
       const tbody = document.getElementById('outwardTableBody');
+      if (!tbody) return;
       const activeMonth = appState.activeMonth;
-      document.getElementById('outwardMonthBadge').textContent = `Month: ${activeMonth}`;
-      const rows = scopedRecords(appState.outwards).filter(o => (o.date || '').startsWith(activeMonth));
+      const badge = document.getElementById('outwardMonthBadge');
+      if (badge) badge.textContent = `Month: ${activeMonth}`;
+      const rows = scopedRecords(appState.outwards).filter(o => String(o.date || '').startsWith(activeMonth));
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">No Outward Dispatches recorded for ${activeMonth}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400">No Outward Dispatches recorded for ${escapeHtml(activeMonth)}.</td></tr>`;
         return;
       }
       tbody.innerHTML = rows.map(r => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3">${r.date}</td>
-          <td class="p-3 font-bold text-indigo-700">${r.invoiceNo}</td>
-          <td class="p-3 font-semibold">${r.customer}</td>
-          <td class="p-3 font-bold">${r.partCode}</td>
-          <td class="p-3 text-[11px] text-slate-600">${r.fifoLots || 'FIFO'}</td>
-          <td class="p-3">${r.vehicleNo || '-'}</td>
+          <td class="p-3">${escapeHtml(r.date)}</td>
+          <td class="p-3 font-bold text-indigo-700">${escapeHtml(r.invoiceNo)}</td>
+          <td class="p-3 font-semibold">${escapeHtml(r.customer)}</td>
+          <td class="p-3 font-bold">${escapeHtml(r.partCode)}</td>
+          <td class="p-3 text-[11px] text-slate-600">${escapeHtml(r.fifoLots || 'FIFO')}</td>
+          <td class="p-3">${escapeHtml(r.vehicleNo || '-')}</td>
           <td class="p-3 text-right font-extrabold text-rose-700">${r.qty}</td>
           <td class="p-3 text-center">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.podStatus === 'VERIFIED' ? 'status-pill-green' : 'status-pill-yellow'}">${r.podStatus || 'PENDING'}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.podStatus === 'VERIFIED' ? 'status-pill-green' : 'status-pill-yellow'}">${escapeHtml(r.podStatus || 'PENDING')}</span>
           </td>
-          <td class="p-3 text-center"><button type="button" onclick="deleteOutward('${r.id}')" class="text-rose-600"><i class="fa-solid fa-trash"></i></button></td>
+          <td class="p-3 text-center"><button type="button" onclick="deleteOutward('${escapeHtml(r.id)}')" class="text-rose-600"><i class="fa-solid fa-trash"></i></button></td>
         </tr>
       `).join('');
     }
 
     // POD RECONCILIATION
-    async function verifyPod(id) {
-      const item = appState.outwards.find(o => o.id === id);
+    function verifyPod(id) {
+      const item = (appState.outwards || []).find(o => o.id === id);
       if (!item) return;
       const rem = document.getElementById('podRem_' + id)?.value || 'Received OK';
       item.podStatus = 'VERIFIED';
       item.podRemarks = rem;
-      refreshAllViews();
-      await persistState(true);
+      renderPodModule();
+      renderOutwardRegister();
+      scheduleCloudSync(250);
       showToast(`POD Verified for Invoice ${item.invoiceNo}`, 'success');
     }
 
     function renderPodModule() {
       const tbody = document.getElementById('podTableBody');
+      if (!tbody) return;
       const activeMonth = appState.activeMonth;
-      document.getElementById('podMonthBadge').textContent = `Month: ${activeMonth}`;
-      const rows = scopedRecords(appState.outwards).filter(o => (o.date || '').startsWith(activeMonth));
+      const badge = document.getElementById('podMonthBadge');
+      if (badge) badge.textContent = `Month: ${activeMonth}`;
+      const rows = scopedRecords(appState.outwards).filter(o => String(o.date || '').startsWith(activeMonth));
 
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No dispatches awaiting POD in ${activeMonth}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No dispatches awaiting POD in ${escapeHtml(activeMonth)}.</td></tr>`;
         return;
       }
       tbody.innerHTML = rows.map(r => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3">${r.date}</td>
-          <td class="p-3 font-bold text-indigo-700">${r.invoiceNo}</td>
-          <td class="p-3 font-semibold">${r.customer}</td>
-          <td class="p-3">${r.partCode}</td>
+          <td class="p-3">${escapeHtml(r.date)}</td>
+          <td class="p-3 font-bold text-indigo-700">${escapeHtml(r.invoiceNo)}</td>
+          <td class="p-3 font-semibold">${escapeHtml(r.customer)}</td>
+          <td class="p-3">${escapeHtml(r.partCode)}</td>
           <td class="p-3 text-right font-bold">${r.qty}</td>
-          <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${r.podStatus === 'VERIFIED' ? 'status-pill-green' : 'status-pill-yellow'}">${r.podStatus || 'PENDING'}</span></td>
-          <td class="p-3"><input id="podRem_${r.id}" type="text" value="${r.podRemarks || ''}" placeholder="LR / Signee Name" class="px-2 py-1 rounded-lg border border-slate-200 text-xs w-40" /></td>
+          <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${r.podStatus === 'VERIFIED' ? 'status-pill-green' : 'status-pill-yellow'}">${escapeHtml(r.podStatus || 'PENDING')}</span></td>
+          <td class="p-3"><input id="podRem_${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.podRemarks || '')}" placeholder="LR / Signee Name" class="px-2 py-1 rounded-lg border border-slate-200 text-xs w-40" /></td>
           <td class="p-3 text-center">
-            <button type="button" onclick="verifyPod('${r.id}')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">
+            <button type="button" onclick="verifyPod('${escapeHtml(r.id)}')" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold">
               Verify POD
             </button>
           </td>
@@ -1466,54 +1577,56 @@
       const activeMonth = appState.activeMonth;
       const outwards = scopedRecords(appState.outwards);
 
-      // Day Plan Table
       const dayBody = document.getElementById('dayPlanTableBody');
-      dayBody.innerHTML = parts.length ? parts.map(p => {
-        const existing = (appState.dispatchPlans || []).find(dp => dp.partId === p.id && dp.date === planDate);
-        const planned = Number(existing?.plannedQty || 0);
-        const actual = outwards.filter(o => o.partId === p.id && o.date === planDate).reduce((s, x) => s + Number(x.qty || 0), 0);
-        const variance = actual - planned;
-        const pct = planned > 0 ? Math.round((actual / planned) * 100) : (actual > 0 ? 100 : 0);
-        return `
-          <tr>
-            <td class="p-3 font-bold">${p.customer}</td>
-            <td class="p-3 text-indigo-700 font-bold">${p.code}</td>
-            <td class="p-3">${p.name}</td>
-            <td class="p-3 text-right"><input type="number" min="0" data-day-part="${p.id}" value="${planned}" class="w-24 text-right px-2 py-1 rounded-lg border border-slate-300 font-bold" /></td>
-            <td class="p-3 text-right font-extrabold text-emerald-700">${actual}</td>
-            <td class="p-3 text-right font-bold ${variance < 0 ? 'text-rose-600' : 'text-emerald-600'}">${variance}</td>
-            <td class="p-3 text-right font-extrabold">${pct}%</td>
-          </tr>
-        `;
-      }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Add FG Parts first to schedule Day Dispatch Plans.</td></tr>`;
+      if (dayBody) {
+        dayBody.innerHTML = parts.length ? parts.map(p => {
+          const existing = (appState.dispatchPlans || []).find(dp => dp.partId === p.id && dp.date === planDate);
+          const planned = Number(existing?.plannedQty || 0);
+          const actual = outwards.filter(o => o.partId === p.id && o.date === planDate).reduce((s, x) => s + Number(x.qty || 0), 0);
+          const variance = actual - planned;
+          const pct = planned > 0 ? Math.round((actual / planned) * 100) : (actual > 0 ? 100 : 0);
+          return `
+            <tr>
+              <td class="p-3 font-bold">${escapeHtml(p.customer)}</td>
+              <td class="p-3 text-indigo-700 font-bold">${escapeHtml(p.code)}</td>
+              <td class="p-3">${escapeHtml(p.name)}</td>
+              <td class="p-3 text-right"><input type="number" min="0" data-day-part="${escapeHtml(p.id)}" value="${planned}" class="w-24 text-right px-2 py-1 rounded-lg border border-slate-300 font-bold" /></td>
+              <td class="p-3 text-right font-extrabold text-emerald-700">${actual}</td>
+              <td class="p-3 text-right font-bold ${variance < 0 ? 'text-rose-600' : 'text-emerald-600'}">${variance}</td>
+              <td class="p-3 text-right font-extrabold">${pct}%</td>
+            </tr>
+          `;
+        }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Add FG Parts first to schedule Day Dispatch Plans.</td></tr>`;
+      }
 
-      // Monthly Plan Table
       const monthBody = document.getElementById('monthlyPlanTableBody');
-      monthBody.innerHTML = parts.length ? parts.map(p => {
-        const existing = (appState.monthlyDispatchPlans || []).find(mp => mp.partId === p.id && mp.month === activeMonth);
-        const planned = Number(existing?.plannedQty || 0);
-        const actual = outwards.filter(o => o.partId === p.id && (o.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
-        const variance = actual - planned;
-        const pct = planned > 0 ? Math.round((actual / planned) * 100) : (actual > 0 ? 100 : 0);
-        return `
-          <tr>
-            <td class="p-3 font-bold">${p.customer}</td>
-            <td class="p-3 text-indigo-700 font-bold">${p.code}</td>
-            <td class="p-3">${p.name}</td>
-            <td class="p-3 text-right"><input type="number" min="0" data-month-part="${p.id}" value="${planned}" class="w-28 text-right px-2 py-1 rounded-lg border border-slate-300 font-bold" /></td>
-            <td class="p-3 text-right font-extrabold text-indigo-700">${actual}</td>
-            <td class="p-3 text-right font-bold ${variance < 0 ? 'text-rose-600' : 'text-emerald-600'}">${variance}</td>
-            <td class="p-3 text-right font-extrabold">${pct}%</td>
-          </tr>
-        `;
-      }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Add FG Parts first to schedule Monthly Dispatch Plans.</td></tr>`;
+      if (monthBody) {
+        monthBody.innerHTML = parts.length ? parts.map(p => {
+          const existing = (appState.monthlyDispatchPlans || []).find(mp => mp.partId === p.id && mp.month === activeMonth);
+          const planned = Number(existing?.plannedQty || 0);
+          const actual = outwards.filter(o => o.partId === p.id && String(o.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
+          const variance = actual - planned;
+          const pct = planned > 0 ? Math.round((actual / planned) * 100) : (actual > 0 ? 100 : 0);
+          return `
+            <tr>
+              <td class="p-3 font-bold">${escapeHtml(p.customer)}</td>
+              <td class="p-3 text-indigo-700 font-bold">${escapeHtml(p.code)}</td>
+              <td class="p-3">${escapeHtml(p.name)}</td>
+              <td class="p-3 text-right"><input type="number" min="0" data-month-part="${escapeHtml(p.id)}" value="${planned}" class="w-28 text-right px-2 py-1 rounded-lg border border-slate-300 font-bold" /></td>
+              <td class="p-3 text-right font-extrabold text-indigo-700">${actual}</td>
+              <td class="p-3 text-right font-bold ${variance < 0 ? 'text-rose-600' : 'text-emerald-600'}">${variance}</td>
+              <td class="p-3 text-right font-extrabold">${pct}%</td>
+            </tr>
+          `;
+        }).join('') : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Add FG Parts first to schedule Monthly Dispatch Plans.</td></tr>`;
+      }
     }
 
-    async function saveAllDayPlans() {
+    function saveAllDayPlans() {
       const planDate = document.getElementById('planDateInput').value || todayStr;
       document.querySelectorAll('input[data-day-part]').forEach(inp => {
         const partId = inp.dataset.dayPart;
-        const part = appState.parts.find(p => p.id === partId);
+        const part = (appState.parts || []).find(p => p.id === partId);
         const qty = Number(inp.value || 0);
         appState.dispatchPlans = (appState.dispatchPlans || []).filter(dp => !(dp.partId === partId && dp.date === planDate));
         if (qty > 0 && part) {
@@ -1527,16 +1640,16 @@
           });
         }
       });
-      refreshAllViews();
-      await persistState(true);
+      renderDispatchPlans();
+      scheduleCloudSync(250);
       showToast(`Day Dispatch Plan saved for ${planDate}!`, 'success');
     }
 
-    async function saveAllMonthlyPlans() {
+    function saveAllMonthlyPlans() {
       const activeMonth = appState.activeMonth;
       document.querySelectorAll('input[data-month-part]').forEach(inp => {
         const partId = inp.dataset.monthPart;
-        const part = appState.parts.find(p => p.id === partId);
+        const part = (appState.parts || []).find(p => p.id === partId);
         const qty = Number(inp.value || 0);
         appState.monthlyDispatchPlans = (appState.monthlyDispatchPlans || []).filter(mp => !(mp.partId === partId && mp.month === activeMonth));
         if (qty > 0 && part) {
@@ -1550,8 +1663,8 @@
           });
         }
       });
-      refreshAllViews();
-      await persistState(true);
+      renderDispatchPlans();
+      scheduleCloudSync(250);
       showToast(`Monthly Dispatch Plan saved for ${activeMonth}!`, 'success');
     }
 
@@ -1570,7 +1683,7 @@
 
       custSet.forEach(custName => {
         if (filterCust !== 'ALL' && custName !== filterCust) return;
-        const custParts = parts.filter(p => (p.customer || '').trim().toLowerCase() === custName.trim().toLowerCase());
+        const custParts = parts.filter(p => String(p.customer || '').trim().toLowerCase() === custName.trim().toLowerCase());
         const partIds = new Set(custParts.map(p => p.id));
 
         const dPlan = dayPlans.filter(dp => dp.date === filterDate && (partIds.has(dp.partId) || dp.customer === custName))
@@ -1580,7 +1693,7 @@
 
         const mPlan = monthPlans.filter(mp => mp.month === activeMonth && (partIds.has(mp.partId) || mp.customer === custName))
           .reduce((s, x) => s + Number(x.plannedQty || 0), 0);
-        const mActual = outwards.filter(o => (o.date || '').startsWith(activeMonth) && (partIds.has(o.partId) || o.customer === custName))
+        const mActual = outwards.filter(o => String(o.date || '').startsWith(activeMonth) && (partIds.has(o.partId) || o.customer === custName))
           .reduce((s, x) => s + Number(x.qty || 0), 0);
 
         rows.push({
@@ -1600,8 +1713,8 @@
     function renderDashboard() {
       const parts = scopedRecords(appState.parts);
       const activeMonth = appState.activeMonth;
-      const monthIn = scopedRecords(appState.inwards).filter(i => (i.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
-      const monthOut = scopedRecords(appState.outwards).filter(o => (o.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
+      const monthIn = scopedRecords(appState.inwards).filter(i => String(i.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
+      const monthOut = scopedRecords(appState.outwards).filter(o => String(o.date || '').startsWith(activeMonth)).reduce((s, x) => s + Number(x.qty || 0), 0);
 
       let totalClosing = 0, red = 0, yellow = 0, green = 0;
       parts.forEach(p => {
@@ -1622,26 +1735,27 @@
 
       const matrix = computeCustomerMatrixData();
       const tbody = document.getElementById('dashCustomerMatrixBody');
-      tbody.innerHTML = matrix.length ? matrix.map(r => `
-        <tr class="hover:bg-slate-50">
-          <td class="p-3 font-bold text-slate-900">${r.customer}</td>
-          <td class="p-3 text-right">${r.dayPlan}</td>
-          <td class="p-3 text-right font-bold text-sky-700">${r.dayActual}</td>
-          <td class="p-3 text-right font-bold">${r.dayPct}%</td>
-          <td class="p-3 text-right">${r.monthPlan}</td>
-          <td class="p-3 text-right font-bold text-indigo-700">${r.monthActual}</td>
-          <td class="p-3 text-right font-bold ${r.monthVar < 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.monthVar}</td>
-          <td class="p-3 text-right font-extrabold">${r.monthPct}%</td>
-        </tr>
-      `).join('') : `<tr><td colspan="8" class="p-6 text-center text-slate-400">No customer dispatch plan data for ${activeMonth}.</td></tr>`;
+      if (tbody) {
+        tbody.innerHTML = matrix.length ? matrix.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold text-slate-900">${escapeHtml(r.customer)}</td>
+            <td class="p-3 text-right">${r.dayPlan}</td>
+            <td class="p-3 text-right font-bold text-sky-700">${r.dayActual}</td>
+            <td class="p-3 text-right font-bold">${r.dayPct}%</td>
+            <td class="p-3 text-right">${r.monthPlan}</td>
+            <td class="p-3 text-right font-bold text-indigo-700">${r.monthActual}</td>
+            <td class="p-3 text-right font-bold ${r.monthVar < 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.monthVar}</td>
+            <td class="p-3 text-right font-extrabold">${r.monthPct}%</td>
+          </tr>
+        `).join('') : `<tr><td colspan="8" class="p-6 text-center text-slate-400">No customer dispatch plan data for ${escapeHtml(activeMonth)}.</td></tr>`;
+      }
 
-      // Render Charts
       const labels = matrix.map(r => r.customer);
       if (dayPlanChartInstance) dayPlanChartInstance.destroy();
       if (monthPlanChartInstance) monthPlanChartInstance.destroy();
 
       const ctxDay = document.getElementById('dayPlanChart')?.getContext('2d');
-      if (ctxDay) {
+      if (ctxDay && typeof Chart !== 'undefined') {
         dayPlanChartInstance = new Chart(ctxDay, {
           type: 'bar',
           data: {
@@ -1656,7 +1770,7 @@
       }
 
       const ctxMonth = document.getElementById('monthPlanChart')?.getContext('2d');
-      if (ctxMonth) {
+      if (ctxMonth && typeof Chart !== 'undefined') {
         monthPlanChartInstance = new Chart(ctxMonth, {
           type: 'bar',
           data: {
@@ -1674,14 +1788,15 @@
     // REPORTS & EXPORTS
     function renderStockCoverReport() {
       const tbody = document.getElementById('stockCoverReportBody');
+      if (!tbody) return;
       const parts = scopedRecords(appState.parts);
       tbody.innerHTML = parts.length ? parts.map(p => {
         const m = computePartStockMetrics(p);
         return `
           <tr class="hover:bg-slate-50">
-            <td class="p-3 font-bold text-indigo-700">${p.code}</td>
-            <td class="p-3 font-semibold">${p.name}</td>
-            <td class="p-3">${p.customer}</td>
+            <td class="p-3 font-bold text-indigo-700">${escapeHtml(p.code)}</td>
+            <td class="p-3 font-semibold">${escapeHtml(p.name)}</td>
+            <td class="p-3">${escapeHtml(p.customer)}</td>
             <td class="p-3 text-right font-extrabold">${m.closing}</td>
             <td class="p-3 text-right">${p.dailyAvg}</td>
             <td class="p-3 text-center font-bold">${m.coverDays} Days</td>
